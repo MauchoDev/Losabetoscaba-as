@@ -3,12 +3,97 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cabañas Los Abetos, Puerto Varas</title>
-  <meta name="description" content="Cabañas Los Abetos en Puerto Varas, Chile. Consulta disponibilidad para tus fechas.">
+  <title>Cabañas Los Abetos | Cabañas en Puerto Varas, Chile</title>
+  <meta name="description" content="Cabañas completas para 4 personas en Parque Ivian, Puerto Varas: 2 dormitorios, cocina equipada, wifi, parrilla y estacionamiento. Consulta tus fechas por WhatsApp.">
+  <meta name="theme-color" content="#0c2238">
+  <link rel="icon" type="image/png" href="assets/icono.png">
+  <link rel="apple-touch-icon" href="assets/icono-celular.png">
+
+  <!--
+    LO QUE SE VE AL COMPARTIR EL ENLACE Y LO QUE LEE GOOGLE
+    Las direcciones deben ir completas. Al tener dominio propio, reemplazar en todo este bloque https://mauchodev.github.io/Losabetoscaba-as/
+  -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:site_name" content="Cabañas Los Abetos">
+  <meta property="og:title" content="Cabañas Los Abetos, Puerto Varas">
+  <meta property="og:description" content="Cabaña completa para 4 personas. Elige tus fechas y consulta por WhatsApp.">
+  <meta property="og:url" content="https://mauchodev.github.io/Losabetoscaba-as/">
+  <meta property="og:image" content="https://mauchodev.github.io/Losabetoscaba-as/assets/compartir.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cabaña de madera con terraza techada, césped y árboles">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LodgingBusiness",
+    "name": "Cabañas Los Abetos",
+    "description": "Cabañas completas para 4 personas en Parque Ivian, Puerto Varas: 2 dormitorios, cocina equipada, wifi, parrilla y estacionamiento. Consulta tus fechas por WhatsApp.",
+    "url": "https://mauchodev.github.io/Losabetoscaba-as/",
+    "image": [
+      "https://mauchodev.github.io/Losabetoscaba-as/assets/compartir.jpg",
+      "https://mauchodev.github.io/Losabetoscaba-as/assets/cabana/sala.webp",
+      "https://mauchodev.github.io/Losabetoscaba-as/assets/cabana/dormitorio.webp"
+    ],
+    "telephone": "+56998853159",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Los Arrayanes, Parcela 37, Parque Ivian II",
+      "addressLocality": "Puerto Varas",
+      "addressRegion": "Los Lagos",
+      "addressCountry": "CL"
+    },
+    "checkinTime": "15:00",
+    "checkoutTime": "11:00",
+    "amenityFeature": [
+      {
+        "@type": "LocationFeatureSpecification",
+        "name": "Wifi",
+        "value": true
+      },
+      {
+        "@type": "LocationFeatureSpecification",
+        "name": "TV abierta",
+        "value": true
+      },
+      {
+        "@type": "LocationFeatureSpecification",
+        "name": "Cocina equipada",
+        "value": true
+      },
+      {
+        "@type": "LocationFeatureSpecification",
+        "name": "Aire acondicionado",
+        "value": true
+      },
+      {
+        "@type": "LocationFeatureSpecification",
+        "name": "Parrilla",
+        "value": true
+      },
+      {
+        "@type": "LocationFeatureSpecification",
+        "name": "Estacionamiento",
+        "value": true
+      },
+      {
+        "@type": "LocationFeatureSpecification",
+        "name": "Sábanas y toallas",
+        "value": true
+      }
+    ],
+    "sameAs": [
+      "https://www.instagram.com/cabanasabetos/"
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Barlow:wght@400;500;600&family=Sanchez&display=swap">
-  <link rel="stylesheet" href="hero.css?v=4e872417">
+  <link rel="stylesheet" href="hero.css?v=bfd6ef81">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body id="inicio">
@@ -233,12 +318,12 @@
 <!--
   LUGARES PARA VISITAR
   Fotos en assets/lugares (720 × 960, proporción 3:4).
-  "data-permiso" muestra un aviso sobre la foto: borrarlo cuando el autor autorice su uso o al cambiarla por una propia.
+  "data-credito" muestra sobre la foto el nombre de su autor.
 -->
 <section class="visitar" id="visitar" aria-labelledby="visitar-titulo">
   <h2 id="visitar-titulo">Lugares para visitar</h2>
   <ul class="tarjetas">
-      <li class="tarjeta" data-permiso="Foto por autorizar">
+      <li class="tarjeta">
         <img src="assets/lugares/volcan-osorno.webp" width="720" height="960" alt="Volcán Osorno nevado sobre el río y el bosque" loading="lazy">
         <span class="tipo">Volcán</span>
         <button type="button" class="corazon" data-lugar="volcan-osorno" aria-pressed="false" aria-label="Guardar Volcán Osorno"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2S3.6 15.3 3.6 9.2A4.7 4.7 0 0 1 12 6.3a4.7 4.7 0 0 1 8.4 2.9c0 6.1-8.4 11-8.4 11Z"/></svg></button>
@@ -256,7 +341,7 @@
           <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>Parque Vicente Pérez Rosales</p>
         </div>
       </li>
-      <li class="tarjeta" data-permiso="Foto por autorizar">
+      <li class="tarjeta">
         <img src="assets/lugares/costanera.webp" width="720" height="960" alt="Muelle y costanera de Puerto Varas, con gente paseando y el volcán Calbuco nevado al fondo" loading="lazy">
         <span class="tipo">Paseo</span>
         <button type="button" class="corazon" data-lugar="costanera" aria-pressed="false" aria-label="Guardar Costanera y muelle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2S3.6 15.3 3.6 9.2A4.7 4.7 0 0 1 12 6.3a4.7 4.7 0 0 1 8.4 2.9c0 6.1-8.4 11-8.4 11Z"/></svg></button>
@@ -265,7 +350,7 @@
           <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>Puerto Varas</p>
         </div>
       </li>
-      <li class="tarjeta" data-permiso="Foto por autorizar">
+      <li class="tarjeta">
         <img src="assets/lugares/teatro-del-lago.webp" width="720" height="960" alt="Teatro del Lago de Frutillar visto desde el agua" loading="lazy">
         <span class="tipo">Cultura</span>
         <button type="button" class="corazon" data-lugar="teatro-del-lago" aria-pressed="false" aria-label="Guardar Teatro del Lago"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2S3.6 15.3 3.6 9.2A4.7 4.7 0 0 1 12 6.3a4.7 4.7 0 0 1 8.4 2.9c0 6.1-8.4 11-8.4 11Z"/></svg></button>
@@ -274,7 +359,7 @@
           <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>Frutillar</p>
         </div>
       </li>
-      <li class="tarjeta" data-permiso="Foto por autorizar">
+      <li class="tarjeta">
         <img src="assets/lugares/iglesia.webp" width="720" height="960" alt="Iglesia del Sagrado Corazón de Puerto Varas desde el aire, con sus techos rojos" loading="lazy">
         <span class="tipo">Patrimonio</span>
         <button type="button" class="corazon" data-lugar="iglesia" aria-pressed="false" aria-label="Guardar Iglesia del Sagrado Corazón"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2S3.6 15.3 3.6 9.2A4.7 4.7 0 0 1 12 6.3a4.7 4.7 0 0 1 8.4 2.9c0 6.1-8.4 11-8.4 11Z"/></svg></button>
@@ -283,7 +368,7 @@
           <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>Puerto Varas</p>
         </div>
       </li>
-      <li class="tarjeta" data-permiso="Foto por autorizar">
+      <li class="tarjeta">
         <img src="assets/lugares/todos-los-santos.webp" width="720" height="960" alt="Lago Todos los Santos en calma, con el volcán Puntiagudo al fondo" loading="lazy">
         <span class="tipo">Lago</span>
         <button type="button" class="corazon" data-lugar="todos-los-santos" aria-pressed="false" aria-label="Guardar Lago Todos los Santos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2S3.6 15.3 3.6 9.2A4.7 4.7 0 0 1 12 6.3a4.7 4.7 0 0 1 8.4 2.9c0 6.1-8.4 11-8.4 11Z"/></svg></button>
@@ -292,7 +377,7 @@
           <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>Petrohué</p>
         </div>
       </li>
-      <li class="tarjeta" data-permiso="Foto por autorizar">
+      <li class="tarjeta">
         <img src="assets/lugares/volcan-calbuco.webp" width="720" height="960" alt="Cumbres nevadas del volcán Calbuco sobre cerros verdes" loading="lazy">
         <span class="tipo">Volcán</span>
         <button type="button" class="corazon" data-lugar="volcan-calbuco" aria-pressed="false" aria-label="Guardar Volcán Calbuco"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2S3.6 15.3 3.6 9.2A4.7 4.7 0 0 1 12 6.3a4.7 4.7 0 0 1 8.4 2.9c0 6.1-8.4 11-8.4 11Z"/></svg></button>
@@ -301,7 +386,7 @@
           <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>Reserva Nacional Llanquihue</p>
         </div>
       </li>
-      <li class="tarjeta" data-permiso="Foto: Nicolás Leal Wyss (por autorizar)">
+      <li class="tarjeta" data-credito="Foto: Nicolás Leal Wyss">
         <img src="assets/lugares/alerce-andino.webp" width="720" height="960" alt="Pasarela de madera entre los árboles del Parque Alerce Andino" loading="lazy">
         <span class="tipo">Bosque</span>
         <button type="button" class="corazon" data-lugar="alerce-andino" aria-pressed="false" aria-label="Guardar Parque Alerce Andino"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2S3.6 15.3 3.6 9.2A4.7 4.7 0 0 1 12 6.3a4.7 4.7 0 0 1 8.4 2.9c0 6.1-8.4 11-8.4 11Z"/></svg></button>
@@ -359,8 +444,8 @@
     <div class="llegar" id="como-llegar">
       <h2>Cómo llegar</h2>
       <ul>
-        <li>Puerto Varas, Chile</li>
-        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Puerto%20Varas%2C%20Chile" target="_blank" rel="noopener">Ver en el mapa</a></li>
+        <li>Los Arrayanes, Parcela 37<br>Parque Ivian II, Puerto Varas</li>
+        <li><a href="https://www.google.com/maps?cid=11987917486567570558" target="_blank" rel="noopener">Ver en el mapa</a></li>
       </ul>
     </div>
   </div>
@@ -370,6 +455,6 @@
   </div>
 </footer>
 
-<script src="hero.js?v=cefd3db1"></script>
+<script src="hero.js?v=c754305e"></script>
 </body>
 </html>

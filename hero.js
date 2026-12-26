@@ -221,7 +221,14 @@
   for (const [k, c] of Object.entries(campos)) c.addEventListener('click', () => (activo === k ? cerrar(true) : abrir(k === 'hasta' && !e.desde ? 'desde' : k)));
 
   const numero = hero.dataset.whatsapp.replace(/\D/g, '');
-  const chat = (texto) => `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
+  /* De dónde viene la visita, para saber qué trae consultas. Lo dice el enlace (?de=instagram) o, si no, la página anterior.
+     Solo se aceptan los nombres de esta lista; el resto queda como "Vi su página web." */
+  const ORIGENES = { instagram: 'en Instagram', facebook: 'en Facebook', google: 'en Google', tiktok: 'en TikTok' };
+  const conocido = (k) => (Object.hasOwn(ORIGENES, k) ? k : '');
+  const origen = conocido((new URLSearchParams(location.search).get('de') || '').toLowerCase())
+    || conocido((document.referrer.match(/^https?:\/\/(?:[\w-]+\.)*?(instagram|facebook|google|tiktok)\.[a-z.]+(?:[/:]|$)/i)?.[1] || '').toLowerCase());
+  const visto = origen ? ` Los encontré ${ORIGENES[origen]}.` : ' Vi su página web.';
+  const chat = (texto) => `https://wa.me/${numero}?text=${encodeURIComponent(texto + visto)}`;
   function avisar(...textos) {
     aviso.replaceChildren(...textos.map((t) => Object.assign(document.createElement('p'), { textContent: t })));
     aviso.hidden = false;
