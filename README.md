@@ -31,6 +31,8 @@ Todos están en `index.html`:
 - **Precio:** está en tres lugares, que se cambian juntos: `oferta` (bajo la reserva), `precio` (en la sección `cabanas`) y `fija` (la barra del celular).
 - **Horarios y condiciones:** la lista `estadia`, en la sección `cabanas`. Las horas y la estadía mínima también aparecen en las indicaciones del calendario, en `hero.js`.
 
+Después de cambiar `hero.css` o `hero.js`, ejecutar `node herramientas/version.mjs` antes de subir. Así los visitantes reciben el diseño nuevo.
+
 ## Derechos
 
 Las fotografías pertenecen a sus autores y no pueden reutilizarse sin su permiso.
