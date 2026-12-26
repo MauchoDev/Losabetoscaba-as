@@ -5,58 +5,37 @@
   const quieto = matchMedia('(prefers-reduced-motion: reduce)');
   const hero = $('.hero'), escena = $('.escena'), nav = $('.nav');
 
-  /* ---------- Órbita: la vista elegida pasa al centro y la cámara se acerca a ella ---------- */
-  setTimeout(() => $('.orbita').classList.add('lista'), 1600);   // terminó la entrada
-  $$('.entorno').forEach((ent) => {
-  const orbita = $('.orbita', ent), ficha = $('.ficha', ent), vistas = $$('[data-vista]', ent);
-  const lista = () => orbita.classList.add('lista');
-  vistas.forEach((b) => b.addEventListener('click', () => {
-    const centro = vistas.find((v) => v.dataset.pos === '0');
-    if (b === centro) return;
-    lista();
-    centro.dataset.pos = b.dataset.pos;
-    b.dataset.pos = '0';
-    $(`[data-cuadro="${ent.dataset.de}"]`).dataset.foco = b.dataset.vista;
-    vistas.forEach((v) => v.setAttribute('aria-pressed', v === b));
-    $$('[data-ficha]', ent).forEach((f) => { f.hidden = f.dataset.ficha !== b.dataset.vista; });
-    ficha.classList.remove('entra', 'cambia');
-    void ficha.offsetWidth;                            // reinicia la animación
-    ficha.classList.add('cambia');
-  }));
-  });
-
-  /* ---------- Dos escenas: el volcán y la cabaña ---------- */
+  /* ---------- Dos escenas: la cabaña y el volcán ---------- */
   const cambio = $('.cambio'), paso = $('.paso'), botones = $$('[data-ir]'), pausa = $('.pausa');
-  const cuadroDe = (k) => $(`[data-cuadro="${k}"]`), entornoDe = (k) => $(`[data-de="${k}"]`);
-  let escenaActual = 'volcan', pedida = 'volcan', pasando = false;
+  const cuadroDe = (k) => $(`[data-cuadro="${k}"]`);
+  let escenaActual = 'cabana', pedida = 'cabana', pasando = false;
+
+  // la cabaña se queda más tiempo que el volcán
+  const ritmo = () => cambio.style.setProperty('--dura', `${Number(escenaActual === 'cabana' ? hero.dataset.segundos : hero.dataset.segundosVolcan) || 8}s`);
 
   async function pasar(k) {
     pedida = k;
     if (pasando || k === escenaActual) return;
     pasando = true;
-    const antes = [cuadroDe(escenaActual), entornoDe(escenaActual)], ahora = [cuadroDe(k), entornoDe(k)];
-    try { await Promise.all($$('img', ahora[0]).map((i) => i.decode())); } catch { pasando = false; pedida = escenaActual; return; }
-    const vuelve = k === 'volcan', anima = !quieto.matches;
+    const antes = cuadroDe(escenaActual), ahora = cuadroDe(k);
+    try { await Promise.all($$('img', ahora).map((i) => i.decode())); } catch { pasando = false; pedida = escenaActual; return; }
+    const vuelve = k === 'cabana', anima = !quieto.matches;
     escenaActual = k;
+    ritmo();
     botones.forEach((b) => b.setAttribute('aria-pressed', b.dataset.ir === k));
-    ahora.forEach((n) => { n.hidden = false; });
+    ahora.hidden = false;
     if (anima) {
-      antes[0].classList.remove('entra');
-      antes.forEach((n) => n.classList.add('sale'));
-      ahora.forEach((n) => n.classList.add('llega'));
-      ahora[0].classList.toggle('vuelve', vuelve);
-      paso.before(ahora[0]);                             // la que llega va por delante
+      antes.classList.remove('entra');
+      antes.classList.add('sale');
+      ahora.classList.add('llega');
+      ahora.classList.toggle('vuelve', vuelve);
+      paso.before(ahora);                                // la que llega va por delante
       paso.className = `paso pasa${vuelve ? ' vuelve' : ''}`;
-      const orbita = $('.orbita', ahora[1]), ficha = $('.ficha', ahora[1]);
-      orbita.classList.remove('lista');
-      ficha.classList.remove('cambia');
-      ficha.classList.add('entra');
       await new Promise((r) => setTimeout(r, 2450));
-      orbita.classList.add('lista');
-      ficha.classList.remove('entra');
     }
-    antes.forEach((n) => { n.hidden = true; n.classList.remove('sale'); });
-    ahora.forEach((n) => n.classList.remove('llega', 'vuelve'));
+    antes.hidden = true;
+    antes.classList.remove('sale');
+    ahora.classList.remove('llega', 'vuelve');
     paso.className = 'paso';
     pasando = false;
     if (pedida !== escenaActual) pasar(pedida);
@@ -65,7 +44,7 @@
   /* Cambio automático: la línea bajo el nombre marca el tiempo. Se detiene para siempre al usar el Hero */
   const detener = () => { cambio.classList.remove('solo'); pausa.hidden = true; };
   if (!quieto.matches) {
-    cambio.style.setProperty('--dura', `${Number(hero.dataset.segundos) || 8}s`);
+    ritmo();
     cambio.classList.add('solo');
     pausa.hidden = false;
     cambio.addEventListener('animationend', (ev) => {
@@ -86,11 +65,11 @@
     toque = null;
     if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
     detener();
-    pasar(dx < 0 ? 'cabana' : 'volcan');
+    pasar(dx < 0 ? 'volcan' : 'cabana');
   }, { passive: true });
 
   /* ---------- Profundidad: al bajar o mover el puntero, cada capa va a su ritmo ---------- */
-  const fotos = $$('.capa-foto'), titulos = $$('.titulo'), bruma = $('.bruma'), entorno = $('.entornos'), cartel = $('.cartel');
+  const fotos = $$('.capa-foto'), titulos = $$('.titulo'), bruma = $('.bruma');
   let mx = 0, my = 0, x = 0, y = 0, cuadro = 0;
   const pedir = () => { cuadro ||= requestAnimationFrame(pintar); };
   function pintar() {
@@ -98,24 +77,16 @@
     const s = Math.max(0, scrollY), alto = escena.offsetHeight;
     nav.classList.toggle('solida', s > 40);   // antes de que el título llegue al menú
     if (quieto.matches) {
-      [...fotos, ...titulos, bruma, entorno, $('.cartel-foto')].forEach((n) => { n.style.transform = n.style.opacity = ''; });
+      [...fotos, ...titulos, bruma].forEach((n) => { n.style.transform = n.style.opacity = ''; });
       return;
-    }
-    const r = cartel.getBoundingClientRect();
-    if (r.top < innerHeight && r.bottom > 0) {          // la foto del llamado también se mueve más lento
-      const t = (r.top + r.height / 2 - innerHeight / 2) / (innerHeight + r.height) * 2;
-      $('.cartel-foto').style.transform = `translate3d(0, ${(t * -r.height * .05).toFixed(2)}px, 0)`;
     }
     if (s > alto) return;
     x += (mx - x) * .07; y += (my - y) * .07;
     const px = x * escena.offsetWidth * .005, py = y * alto * .005;
     const mover = (n, a, b) => { n.style.transform = `translate3d(${a.toFixed(2)}px, ${b.toFixed(2)}px, 0)`; };
     fotos.forEach((f) => mover(f, px, s * .2 + py));
-    titulos.forEach((t) => mover(t, px * -.6, s * .2 + Math.min(s * .16, 60)));   // el título se hunde tras el volcán
+    titulos.forEach((t) => mover(t, px * -.6, s * .2 + Math.min(s * .16, 60)));   // el título se hunde tras el techo o el volcán
     mover(bruma, 0, s * -.16);
-    const ancha = innerWidth > 640;                             // en móvil la órbita va con el texto, sin desfase
-    mover(entorno, 0, ancha ? s * .1 : 0);
-    entorno.style.opacity = ancha ? Math.max(0, 1 - Math.max(0, s - alto * .12) / (alto * .5)).toFixed(3) : '';
     if (Math.abs(mx - x) + Math.abs(my - y) > .004) pedir();
   }
   addEventListener('scroll', pedir, { passive: true });
@@ -267,7 +238,7 @@
     despejar();
   });
 
-  /* "Contacto" abre una conversación de WhatsApp; sin número todavía, muestra el aviso de prueba */
+  /* "Escribir por WhatsApp" abre una conversación; sin número todavía, muestra el aviso de prueba */
   const saludo = 'Hola, quiero hacer una consulta sobre Cabañas Los Abetos.';
   $$('[data-contacto]').forEach((a) => {
     if (numero) { Object.assign(a, { href: chat(saludo), target: '_blank', rel: 'noopener' }); return; }
@@ -307,6 +278,7 @@
     if (mio !== turno) return;                         // ya se eligió otra
     mira = b;
     miras.forEach((o) => o.setAttribute('aria-pressed', o === b));
+    $('.cuantas').textContent = `${miras.indexOf(b) + 1} de ${miras.length}`;
     const fila = b.parentElement;                      // en el celular, la vista elegida queda a la vista
     fila.scrollTo({ left: b.offsetLeft - (fila.clientWidth - b.offsetWidth) / 2, behavior: quieto.matches ? 'auto' : 'smooth' });
     escenario.toggleAttribute('data-demo', 'demo' in b.dataset);
@@ -331,8 +303,6 @@
     if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
     mostrar(miras[miras.indexOf(mira) + (dx < 0 ? 1 : -1)]);
   }, { passive: true });
-  // en el pie, cada nombre lleva a la sección con esa vista ya puesta
-  $$('[data-ver]').forEach((a) => a.addEventListener('click', () => mostrar(miras.find((b) => b.dataset.vistaCabana === a.dataset.ver))));
 
   function irAReserva() {
     form.scrollIntoView();
@@ -341,7 +311,16 @@
     addEventListener('scrollend', seguir, { once: true });
     setTimeout(seguir, 1400);
   }
-  $$('.empezar, .consultar').forEach((b) => b.addEventListener('click', irAReserva));
+  $$('.empezar, .consultar, .fechas').forEach((b) => b.addEventListener('click', irAReserva));
+
+  /* La barra fija del celular aparece solo si no hay otro botón de reserva (ni el pie) a la vista */
+  const fija = $('.fija'), aLaVista = new Set();
+  const vigia = new IntersectionObserver((entradas) => {
+    entradas.forEach((n) => aLaVista[n.isIntersecting ? 'add' : 'delete'](n.target));
+    fija.classList.toggle('puesta', !aLaVista.size);
+    fija.inert = aLaVista.size > 0;
+  }, { rootMargin: '-64px 0px 0px' });
+  [$('.enviar'), $('.cierre-resena .consultar'), $('.empezar'), $('.fin')].forEach((n) => vigia.observe(n));
 
   /* ---------- Tarjetas y entradas al bajar ---------- */
   const tarjetas = $$('.tarjeta');

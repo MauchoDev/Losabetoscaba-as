@@ -9,7 +9,7 @@ import path from 'node:path';
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 const s = createRequire(path.join(aqui, '../../package.json'))('sharp');
 const ORIGEN = path.join(aqui, '../originales/puerto-varas.webp');
-const SALIDA = path.join(aqui, '../hero-v2/assets');
+const SALIDA = path.join(aqui, '../assets');
 
 const N = 2000, IZQ = 800, DER = 800, ARRIBA = 350, W = N + IZQ + DER, H = N - ARRIBA;
 const T = '#1e2b2e', G = 2.7;   // color y grosor del trazo

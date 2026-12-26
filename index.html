@@ -19,17 +19,17 @@
     <span class="lugar">Puerto Varas, Chile</span>
     <ul class="enlaces">
       <li><a href="#cabanas">La cabaña</a></li>
-      <li><a href="#visitar">El entorno</a></li>
+      <li><a href="#visitar">Lugares</a></li>
       <li><a href="#como-llegar">Cómo llegar</a></li>
     </ul>
-    <a class="contacto" href="#reserva" data-contacto>Contacto</a>
+    <a class="contacto" href="#reserva" data-contacto>Escribir por WhatsApp</a>
     <details class="menu">
       <summary>Menú</summary>
       <ul>
         <li><a href="#cabanas">La cabaña</a></li>
-        <li><a href="#visitar">El entorno</a></li>
+        <li><a href="#visitar">Lugares</a></li>
         <li><a href="#como-llegar">Cómo llegar</a></li>
-        <li><a href="#reserva" data-contacto>Contacto</a></li>
+        <li><a href="#reserva" data-contacto>Escribir por WhatsApp</a></li>
       </ul>
     </details>
   </nav>
@@ -40,11 +40,11 @@
 <!--
   HERO
   data-whatsapp: número con código de país, solo dígitos (569XXXXXXXX).
-  Lo usan el botón de la reserva y "Contacto". Mientras esté vacío, los dos muestran un aviso de prueba.
-  Son dos escenas (data-cuadro) que comparten la bruma y la barra de reserva: el volcán y la cabaña.
-  Se alternan solas cada data-segundos; al tocar cualquier cosa del Hero dejan de hacerlo.
+  Lo usan el botón de la reserva y los enlaces "Escribir por WhatsApp". Mientras esté vacío, los dos muestran un aviso de prueba.
+  Son dos escenas (data-cuadro) que comparten la bruma y la barra de reserva: la cabaña, que abre la página, y el volcán.
+  La cabaña se ve data-segundos y el volcán data-segundos-volcan; al tocar cualquier cosa del Hero dejan de alternarse.
 -->
-<section class="hero" data-whatsapp="56998853159" data-capacidad="4" data-unidades="2" data-segundos="8">
+<section class="hero" data-whatsapp="56998853159" data-capacidad="4" data-unidades="2" data-segundos="10" data-segundos-volcan="6">
   <div class="escena">
 
     <!-- Blanco que se aclara hacia abajo, para los dos títulos -->
@@ -55,13 +55,28 @@
       </linearGradient>
     </svg>
 
-    <!-- ESCENA 1: el volcán -->
-    <div class="cuadro entra" data-cuadro="volcan" data-foco="volcan">
-    <div class="capa capa-foto"><img class="foto" src="assets/volcan.webp" width="1659" height="948" alt="" fetchpriority="high"></div>
+    <h1 class="oculto">Cabañas Los Abetos en Puerto Varas, Chile</h1>
+
+    <!-- ESCENA 1: la cabaña, lo principal. El título queda detrás del techo y de los árboles -->
+    <div class="cuadro entra" data-cuadro="cabana">
+      <div class="capa capa-foto"><picture><source media="(max-width: 640px)" srcset="assets/cabana-movil.webp"><img class="foto" src="assets/cabana.webp" width="2400" height="1784" alt="" fetchpriority="high"></picture></div>
+      <div class="tinte"></div>
+      <div class="titulo" aria-hidden="true">
+        <svg class="nombre" viewBox="0 0 1000 446">
+          <svg width="1000" height="266"><text y="263" font-size="278" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="#fff">CABAÑAS</text></svg>
+          <svg y="282" width="1000" height="164"><text y="161" font-size="228" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="url(#nieve-firme)">LOS ABETOS</text></svg>
+        </svg>
+      </div>
+      <div class="capa capa-foto"><picture><source media="(max-width: 640px)" srcset="assets/cabana-recorte-movil.webp"><img class="foto" src="assets/cabana-recorte.webp" width="2400" height="1784" alt="" fetchpriority="high"></picture></div>
+      <div class="tinte frente"></div>
+    </div>
+
+    <!-- ESCENA 2: el volcán, como complemento -->
+    <div class="cuadro" data-cuadro="volcan" hidden>
+    <div class="capa capa-foto"><img class="foto" src="assets/volcan.webp" width="1659" height="948" alt="" fetchpriority="low"></div>
     <div class="tinte"></div>
 
-    <h1 class="titulo">
-      <span class="oculto">Cabañas Los Abetos en Puerto Varas, Chile</span>
+    <div class="titulo" aria-hidden="true">
       <!-- Cada palabra va en su propia ventana para poder subir desde detrás de la montaña -->
       <svg class="una" viewBox="0 0 1000 139" aria-hidden="true">
         <svg width="548" height="139"><text y="137" font-size="195" textLength="531" lengthAdjust="spacingAndGlyphs" fill="url(#nieve)">PUERTO</text></svg>
@@ -71,61 +86,14 @@
         <svg width="1000" height="262"><text y="257" font-size="367" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="#fff">PUERTO</text></svg>
         <svg y="280" width="1000" height="320"><text y="317" font-size="435" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="url(#nieve)">VARAS</text></svg>
       </svg>
-    </h1>
-
-    <!-- La misma foto, solo la montaña: pasa por delante de las letras -->
-    <div class="capa capa-foto"><img class="foto" src="assets/cumbre.webp" width="1659" height="948" alt=""></div>
     </div>
 
-    <!-- ESCENA 2: la cabaña. El título queda detrás del techo y de los árboles -->
-    <div class="cuadro" data-cuadro="cabana" data-foco="terraza" hidden>
-      <div class="capa capa-foto"><img class="foto" src="assets/cabana.webp" width="2400" height="1784" alt="" fetchpriority="low"></div>
-      <div class="tinte"></div>
-      <div class="titulo" aria-hidden="true">
-        <svg class="nombre" viewBox="0 0 1000 446">
-          <svg width="1000" height="266"><text y="263" font-size="278" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="#fff">CABAÑAS</text></svg>
-          <svg y="282" width="1000" height="164"><text y="161" font-size="228" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="url(#nieve-firme)">LOS ABETOS</text></svg>
-        </svg>
-      </div>
-      <div class="capa capa-foto"><img class="foto" src="assets/cabana-recorte.webp" width="2400" height="1784" alt="" fetchpriority="low"></div>
-      <div class="tinte frente"></div>
+    <!-- La misma foto, solo la montaña: pasa por delante de las letras -->
+    <div class="capa capa-foto"><img class="foto" src="assets/cumbre.webp" width="1659" height="948" alt="" fetchpriority="low"></div>
     </div>
 
     <div class="paso" aria-hidden="true"><i></i><i></i></div>
     <div class="bruma"><i></i><i></i></div>
-
-    <div class="entornos">
-    <section class="entorno" data-de="volcan" aria-label="El entorno">
-      <div class="orbita">
-        <button type="button" data-vista="volcan" data-pos="0" aria-pressed="true" aria-label="Volcán Osorno"><img src="assets/detalle-volcan.webp" width="360" height="360" alt=""></button>
-        <button type="button" data-vista="lago" data-pos="1" aria-pressed="false" aria-label="Lago Llanquihue"><img src="assets/detalle-lago.webp" width="360" height="360" alt=""></button>
-        <button type="button" data-vista="bosque" data-pos="2" aria-pressed="false" aria-label="Bosque del sur"><img src="assets/detalle-bosque.webp" width="360" height="360" alt=""></button>
-      </div>
-      <div class="ficha entra" aria-live="polite">
-        <div data-ficha="volcan"><h2>Volcán Osorno</h2><p>El cono nevado de 2.652 metros que se ve desde la costa de Puerto Varas.</p></div>
-        <div data-ficha="lago" hidden><h2>Lago Llanquihue</h2><p>El segundo lago más grande de Chile. Puerto Varas está en su orilla.</p></div>
-        <div data-ficha="bosque" hidden><h2>Bosque del sur</h2><p>Cerros verdes todo el año, gracias a la lluvia de la zona.</p></div>
-      </div>
-    </section>
-    <section class="entorno" data-de="cabana" aria-label="La cabaña" hidden>
-      <div class="orbita lista">
-        <button type="button" data-vista="terraza" data-pos="0" aria-pressed="true" aria-label="Terraza techada"><img src="assets/detalle-terraza.webp" width="360" height="360" alt=""></button>
-        <button type="button" data-vista="sala" data-pos="1" aria-pressed="false" aria-label="Sala con ventanales"><img src="assets/detalle-sala-real.webp" width="360" height="360" alt=""></button>
-        <button type="button" data-vista="arboles" data-pos="2" aria-pressed="false" aria-label="Entre árboles"><img src="assets/detalle-arboles.webp" width="360" height="360" alt=""></button>
-      </div>
-      <div class="ficha" aria-live="polite">
-        <div data-ficha="terraza"><h2>Terraza techada</h2><p>De madera, a todo el largo de la fachada.</p></div>
-        <div data-ficha="sala" hidden><h2>Sala luminosa</h2><p>Los ventanales se abren hacia la terraza.</p></div>
-        <div data-ficha="arboles" hidden><h2>Entre árboles</h2><p>Un cerco verde y alto rodea las cabañas.</p></div>
-      </div>
-    </section>
-    </div>
-
-    <div class="cambio" role="group" aria-label="Escenas de la portada">
-      <button type="button" data-ir="volcan" aria-pressed="true">Puerto Varas</button>
-      <button type="button" data-ir="cabana" aria-pressed="false">Los Abetos</button>
-      <button type="button" class="pausa" aria-label="Pausar el cambio automático" hidden></button>
-    </div>
 
     <form class="reserva" id="reserva" aria-label="Consultar disponibilidad">
       <button type="button" class="campo" data-campo="desde" aria-expanded="false" aria-controls="calendario"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><span><b>Llegada</b><small>Agregar fecha</small></span></button>
@@ -149,6 +117,15 @@
       <div class="panel" id="aviso" role="status" hidden></div>
     </form>
 
+    <!-- Precio: siempre la tarifa más baja vigente. Está en tres lugares: aquí, en .precio y en .fija -->
+    <p class="oferta"><span>Cabaña completa para 4 personas</span> <span>Desde <b>$90.000</b> por noche</span></p>
+
+    <div class="cambio" role="group" aria-label="Imágenes de la portada">
+      <button type="button" data-ir="cabana" aria-pressed="true">Los Abetos</button>
+      <button type="button" data-ir="volcan" aria-pressed="false">Puerto Varas</button>
+      <button type="button" class="pausa" aria-label="Pausar el cambio automático" hidden></button>
+    </div>
+
   </div>
 </section>
 
@@ -166,6 +143,7 @@
         <div class="marco">
           <img src="assets/cabana/sala.webp" width="1500" height="1000" alt="Sala con sillón junto al ventanal, sofá y cocina al fondo" loading="lazy">
           <div class="velo"></div>
+          <span class="cuantas" aria-hidden="true">1 de 8</span>
         </div>
         <div class="miras" role="group" aria-label="Vistas de la cabaña">
           <button type="button" data-vista-cabana="Sala" data-foto="assets/cabana/sala.webp" data-alt="Sala con sillón junto al ventanal, sofá y cocina al fondo" aria-pressed="true"><img src="assets/cabana/sala-mini.webp" width="204" height="204" alt="" loading="lazy"><span>Sala</span></button>
@@ -197,7 +175,7 @@
         </ul>
         <div class="cierre-resena">
           <button type="button" class="consultar">Consultar mis fechas</button>
-          <!-- Precio: siempre la tarifa más baja vigente -->
+          <!-- Precio: siempre la tarifa más baja vigente. También está en .oferta y en .fija -->
           <p class="precio"><span>Desde</span> <b>$90.000</b> <span>por noche</span><small>Cabaña completa, según la fecha</small></p>
         </div>
       </div>
@@ -209,6 +187,47 @@
       <div><dt>Mascotas</dt><dd>No se aceptan, salvo acuerdo previo</dd></div>
     </dl>
   </div>
+</section>
+
+<!--
+  OPINIONES
+  Reales, copiadas de Booking y Airbnb (solo se corrigieron tildes). Para agregar una, copia un <li>.
+  La fecha es la de la estadía.
+-->
+<section class="opiniones" id="opiniones" aria-labelledby="opiniones-titulo">
+  <h2 id="opiniones-titulo">Opiniones de huéspedes</h2>
+  <ul class="voces sube">
+    <li>
+      <p class="nota-huesped"><b>10</b> de 10 en Booking</p>
+      <blockquote>La cabaña contaba con todo lo necesario para una estadía agradable. Además, cada habitación tenía su propio armario con cajones y espacio para colgar ropa. Las camas eran de buen tamaño y estaban impecables. Baño amplio. Y espacio techado para guardar vehículo. Volvería sin duda!</blockquote>
+      <p class="quien"><b>Paula</b><span>Chile, febrero de 2026</span></p>
+    </li>
+    <li>
+      <p class="nota-huesped"><b>9</b> de 10 en Booking</p>
+      <blockquote>Es un lugar muy tranquilo, ideal para descansar. Además es muy seguro, y los dueños son muy simpáticos.</blockquote>
+      <p class="quien"><b>Abarzua</b><span>Argentina, enero de 2026</span></p>
+    </li>
+    <li>
+      <p class="nota-huesped"><b>5</b> de 5 en Airbnb</p>
+      <blockquote>Hermoso alojamiento y la atención. Y la amabilidad de Romina impecable.</blockquote>
+      <p class="quien"><b>Analia</b><span>Bella Vista, Argentina, febrero de 2025</span></p>
+    </li>
+    <li>
+      <p class="nota-huesped"><b>5</b> de 5 en Airbnb</p>
+      <blockquote>El lugar era tal cual como en la publicación, la cabaña muy limpia y ordenada.</blockquote>
+      <p class="quien"><b>Pablo</b><span>Chile, marzo de 2026</span></p>
+    </li>
+    <li>
+      <p class="nota-huesped"><b>10</b> de 10 en Booking</p>
+      <blockquote>Todo impecable y los dueños muy atentos!</blockquote>
+      <p class="quien"><b>Trinidad</b><span>Chile, febrero de 2026</span></p>
+    </li>
+    <li>
+      <p class="nota-huesped"><b>5</b> de 5 en Airbnb</p>
+      <blockquote>Excelente alojamiento, recomendado!!</blockquote>
+      <p class="quien"><b>Daniel Alfonso</b><span>Santiago, Chile, septiembre de 2025</span></p>
+    </li>
+  </ul>
 </section>
 
 <!--
@@ -294,15 +313,15 @@
   </ul>
 </section>
 
-<!-- LLAMADO FINAL: la cabaña con las luces encendidas y una capa negra encima (foto vertical en el celular) -->
+<!-- LLAMADO FINAL: el volcán Osorno en silueta; la foto es en blanco y negro y el color del atardecer se pone en hero.css -->
 <section class="llamado" aria-labelledby="llamado-titulo">
   <div class="cartel sube">
-    <div class="cartel-foto"><picture><source media="(max-width: 640px)" srcset="assets/cabana-hero-movil.webp"><img src="assets/cabana-hero-ancha.webp" width="2654" height="1493" alt="" loading="lazy"></picture></div>
+    <div class="cartel-foto"><img src="assets/osorno-silueta.webp" width="2000" height="875" alt="" loading="lazy"></div>
     <div class="cartel-texto">
       <h2 id="llamado-titulo"><span>Tu cabaña</span> <span>en el sur</span> <span>te espera</span></h2>
       <p>Elige tus fechas y conversamos los detalles por WhatsApp.</p>
       <div class="acciones">
-        <button type="button" class="empezar">Elegir mis fechas</button>
+        <button type="button" class="empezar">Consultar mis fechas</button>
         <a class="directo" href="#reserva" data-contacto>Escribir por WhatsApp</a>
       </div>
     </div>
@@ -311,42 +330,43 @@
 
 </main>
 
-<!-- PIE DE PÁGINA: el volcán queda libre arriba y los textos van sobre el agua -->
+<!-- Solo en el celular: aparece cuando no hay otro botón de reserva a la vista -->
+<div class="fija" inert>
+  <p>Desde <b>$90.000</b><small>por noche</small></p>
+  <button type="button" class="consultar">Consultar mis fechas</button>
+</div>
+
+<!-- PIE DE PÁGINA: azul noche y sin foto, para que el atardecer del llamado sea la última imagen -->
 <footer class="fin">
-  <div class="fin-vista" aria-hidden="true">
-    <img src="assets/volcan-silueta.webp" width="2000" height="875" alt="" loading="lazy">
-  </div>
   <div class="fin-contenido">
-    <nav class="columnas" aria-label="Pie de página">
-      <div>
-        <h2>La cabaña</h2>
-        <ul>
-          <li><a href="#cabanas" data-ver="Terraza">Terraza</a></li>
-          <li><a href="#cabanas" data-ver="Sala">Sala</a></li>
-          <li><a href="#cabanas" data-ver="Dormitorio">Dormitorio</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Tu viaje</h2>
-        <ul>
-          <li><a href="#visitar">Lugares para visitar</a></li>
-          <li><a href="#reserva">Consultar fechas</a></li>
-          <li><a href="#reserva" data-contacto>WhatsApp +56&nbsp;9&nbsp;9885&nbsp;3159</a></li>
-        </ul>
-      </div>
-      <div id="como-llegar">
-        <h2>Cómo llegar</h2>
-        <ul>
-          <li>Puerto Varas, Chile</li>
-          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Puerto%20Varas%2C%20Chile" target="_blank" rel="noopener">Ver en el mapa</a></li>
-        </ul>
-      </div>
+    <p class="firma">Cabañas Los&nbsp;Abetos</p>
+    <nav aria-labelledby="fin-viaje">
+      <h2 id="fin-viaje">Tu viaje</h2>
+      <ul>
+        <li><a href="#cabanas">La cabaña</a></li>
+        <li><a href="#opiniones">Opiniones</a></li>
+        <li><a href="#visitar">Lugares para visitar</a></li>
+        <li><button type="button" class="fechas">Consultar mis fechas</button></li>
+      </ul>
     </nav>
-    <div class="cierre">
-      <p>© <span data-anio>2026</span> Cabañas Los Abetos</p>
-      <a class="red" href="https://www.instagram.com/cabanasabetos/" target="_blank" rel="noopener" aria-label="Instagram: @cabanasabetos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="16.8" cy="7.2" r=".6"/></svg><span>@cabanasabetos</span></a>
-      <a href="#inicio">Volver arriba</a>
+    <div class="hablar">
+      <h2>Contacto</h2>
+      <ul>
+        <li><a class="numero" href="#reserva" data-contacto>WhatsApp +56&nbsp;9&nbsp;9885&nbsp;3159</a></li>
+        <li><a class="red" href="https://www.instagram.com/cabanasabetos/" target="_blank" rel="noopener" aria-label="Instagram: @cabanasabetos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="16.8" cy="7.2" r=".6"/></svg><span>@cabanasabetos</span></a></li>
+      </ul>
     </div>
+    <div class="llegar" id="como-llegar">
+      <h2>Cómo llegar</h2>
+      <ul>
+        <li>Puerto Varas, Chile</li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Puerto%20Varas%2C%20Chile" target="_blank" rel="noopener">Ver en el mapa</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="cierre">
+    <p>© <span data-anio>2026</span> Cabañas Los Abetos</p>
+    <a href="#inicio">Volver arriba</a>
   </div>
 </footer>
 

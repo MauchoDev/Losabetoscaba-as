@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const base = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const sharp = createRequire(base + '/')('sharp');
-const origen = base + '/originales/cabanas/', destino = process.argv[2] || base + '/hero-v2/assets/cabana';
+const origen = base + '/originales/cabanas/', destino = process.argv[2] || base + '/assets/cabana';
 mkdirSync(destino, { recursive: true });
 
 const FOTOS = {
