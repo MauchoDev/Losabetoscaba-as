@@ -1,0 +1,37 @@
+# Cabañas Los Abetos
+
+Web de una página para Cabañas Los Abetos, en Puerto Varas, Chile. Muestra la cabaña y los lugares para visitar, y permite consultar fechas por WhatsApp.
+
+Está hecha con HTML, CSS y JavaScript, sin dependencias ni compilación. Las tipografías se cargan desde Google Fonts.
+
+## Estructura
+
+- `hero-v2/`: la web completa.
+  - `index.html`: contenido y textos.
+  - `hero.css`: diseño.
+  - `hero.js`: portada, calendario, reserva por WhatsApp y vistas de la cabaña.
+  - `assets/`: imágenes.
+- `herramientas/`: programas con los que se prepararon algunas imágenes. No hacen falta para ver la web. Necesitan Node.js, el paquete `sharp` y las fotos originales, que no están en el repositorio.
+
+## Verla en el computador
+
+Con Python instalado, desde esta carpeta:
+
+```
+python -m http.server 4330 --bind 127.0.0.1 --directory hero-v2
+```
+
+Después, abrir http://127.0.0.1:4330
+
+## Cambios frecuentes
+
+Todos están en `hero-v2/index.html`:
+
+- **WhatsApp:** `data-whatsapp` en la sección `hero`, con código de país y solo dígitos. El número también está escrito en el pie de página.
+- **Capacidad:** `data-capacidad` (personas por cabaña) y `data-unidades` (cantidad de cabañas), en la misma sección.
+- **Precio:** el párrafo `precio`, en la sección `cabanas`.
+- **Horarios y condiciones:** la lista `estadia`, en la sección `cabanas`. Las horas y la estadía mínima también aparecen en las indicaciones del calendario, en `hero.js`.
+
+## Derechos
+
+Las fotografías pertenecen a sus autores y no pueden reutilizarse sin su permiso.

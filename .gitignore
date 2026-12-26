@@ -1,0 +1,32 @@
+# Lo que aparece aquí se queda en el computador y no se sube a GitHub.
+
+# Fotos originales, imágenes de trabajo y notas internas
+/originales/
+/cabana-hero-retocada.jpg
+/CLAUDE.md
+/.claude/
+
+# Primer intento de la portada
+/hero/
+
+# Imágenes que la web no usa. Si alguna vuelve a usarse, borrar su línea.
+/hero-v2/assets/demo/
+/hero-v2/assets/abetos.webp
+/hero-v2/assets/arbol.webp
+/hero-v2/assets/cabana-hero.webp
+/hero-v2/assets/detalle-sala.webp
+/hero-v2/assets/montanas.webp
+/hero-v2/assets/montanas-cumbres.webp
+/hero-v2/assets/puerto-varas-1800.webp
+/hero-v2/assets/puerto-varas-3600.webp
+/hero-v2/assets/rio.webp
+/hero-v2/assets/rio-cerros.webp
+
+# Archivos del sistema, dependencias y claves
+node_modules/
+.env
+.env.*
+Thumbs.db
+desktop.ini
+.DS_Store
+*.log
